@@ -1,2 +1,3 @@
-# DeliveryPro
-ood Delivery &amp; Logistics Management Platform
+# Delivery pro
+
+Delivery &amp; Logistics Management Platform
