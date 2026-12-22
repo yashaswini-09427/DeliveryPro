@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeliveryPro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="auth">
+    <section class="card auth-card">
+      <img src="assets/images/logo.svg" alt="" width="56">
+      <h1>DeliveryPro</h1>
+      <p id="authHint">Demo: admin@demo.com, restaurant@demo.com, partner@demo.com or customer@demo.com. Password: demo123</p>
+      <form id="authForm">
+        <input name="name" placeholder="Full name" hidden>
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="password" type="password" placeholder="Password (6+ characters)" minlength="6" required>
+        <select name="role" hidden>
+          <option>Admin</option><option>Restaurant</option><option>Delivery Partner</option><option>Customer</option>
+        </select>
+        <button class="btn">Log in</button>
+      </form>
+      <button class="link" id="authSwitch">Create an account</button>
+      <small>Frontend-only demonstration. This login is not secure; don't use a real password.</small>
+    </section>
+  </main>
+
+  <div id="app" hidden>
+    <aside id="sidebar">
+      <h2>🛵 DeliveryPro</h2>
+      <nav id="nav"></nav>
+    </aside>
+    <header>
+      <button class="icon" id="menu" aria-label="Open menu">☰</button>
+      <input id="search" type="search" placeholder="Search this page" aria-label="Search">
+      <button class="icon" id="theme" aria-label="Toggle dark mode">🌓</button>
+      <span id="profile"></span>
+      <button class="btn ghost" id="logout">Log out</button>
+    </header>
+    <main id="view"></main>
+  </div>
+
+  <dialog id="modal"></dialog>
+  <div id="toasts" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

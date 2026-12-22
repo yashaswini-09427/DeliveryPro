@@ -1,0 +1,57 @@
+:root { --o:#F97316; --lo:#FED7AA; --bg:#fff; --card:#fff; --text:#2b1a10; --line:#f1dcc8; }
+body.dark { --bg:#17120f; --card:#221b16; --text:#f8ede3; --line:#44342a; --lo:#5a3418; }
+* { box-sizing:border-box; margin:0; }
+[hidden] { display:none !important; }
+body { font:15px/1.5 "Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--text); }
+h1,h2,h3 { line-height:1.2; margin-bottom:12px; }
+input,select,textarea { width:100%; padding:9px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--text); font:inherit; }
+.btn { background:var(--o); color:#fff; border:0; padding:9px 16px; border-radius:8px; cursor:pointer; font-weight:600; transition:transform .15s,filter .15s; }
+.btn:hover { transform:translateY(-2px); filter:brightness(1.08); }
+.ghost { background:var(--lo); color:var(--text); }
+.sm { padding:4px 9px; font-size:13px; margin:2px; }
+.icon,.link { background:none; border:0; color:inherit; cursor:pointer; font-size:18px; }
+.link { font-size:14px; color:var(--o); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+#auth { min-height:100vh; display:grid; place-items:center; padding:16px; background:var(--lo); }
+.auth-card { max-width:380px; display:grid; gap:12px; text-align:center; }
+#authForm { display:grid; gap:10px; }
+#sidebar { position:fixed; inset:0 auto 0 0; width:230px; padding:20px 12px; background:var(--card); border-right:1px solid var(--line); overflow:auto; transition:transform .25s; z-index:5; }
+#nav a { display:block; padding:10px 12px; border-radius:8px; color:inherit; text-decoration:none; }
+#nav a:hover { background:var(--lo); }
+#nav a.on { background:var(--o); color:#fff; }
+header { position:sticky; top:0; margin-left:230px; display:flex; gap:12px; align-items:center; padding:12px 20px; background:var(--bg); border-bottom:1px solid var(--line); z-index:4; }
+header input { max-width:340px; margin-right:auto; }
+#view { margin-left:230px; padding:20px; }
+#menu { display:none; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+.stat b { display:block; font-size:28px; color:var(--o); }
+.bar { display:grid; grid-template-columns:120px 1fr 70px; gap:10px; align-items:center; margin:8px 0; }
+.bar i { height:12px; background:var(--o); border-radius:6px; transition:width .6s; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+th,td { text-align:left; padding:9px; border-bottom:1px solid var(--line); white-space:nowrap; }
+tbody tr:hover { background:color-mix(in srgb,var(--lo) 35%,transparent); }
+.tools { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
+.tools select { width:auto; }
+.tag { padding:2px 10px; border-radius:20px; background:var(--lo); font-size:13px; }
+.timeline { list-style:none; padding:0; }
+.timeline li { border-left:3px solid var(--line); padding:8px 16px; opacity:.5; }
+.timeline li.done { border-color:var(--o); opacity:1; font-weight:600; }
+svg.map { width:100%; max-height:340px; background:color-mix(in srgb,var(--lo) 30%,transparent); border-radius:8px; }
+svg.map text { fill:var(--text); font-size:12px; }
+dialog { margin:auto; width:min(420px,92vw); border:0; border-radius:12px; padding:20px; background:var(--card); color:var(--text); }
+dialog::backdrop { background:#0008; }
+dialog label { display:block; margin-bottom:10px; }
+#toasts { position:fixed; right:16px; bottom:16px; z-index:10; }
+.toast { background:#15803d; color:#fff; padding:10px 16px; border-radius:8px; margin-top:8px; animation:in .3s; }
+.toast.err { background:#b91c1c; }
+@keyframes in { from { opacity:0; transform:translateX(30px); } }
+@media (max-width:860px) {
+  #sidebar { transform:translateX(-100%); }
+  #sidebar.open { transform:none; }
+  header,#view { margin-left:0; }
+  header { padding:10px; gap:6px; }
+  #menu { display:block; }
+  #profile { display:none; }
+}
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
